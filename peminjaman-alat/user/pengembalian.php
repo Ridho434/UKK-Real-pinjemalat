@@ -54,57 +54,97 @@ $data = mysqli_query($conn, "
     <meta charset="UTF-8">
     <title>Pengembalian Alat</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
-<body class="bg-gray-100 p-8">
+<body class="bg-gray-100 flex">
 
-<h1 class="text-2xl font-bold mb-4">Pengembalian Alat</h1>
+<?php include 'layout/sidebar.php'; ?>
 
-<div class="bg-white p-6 rounded shadow overflow-x-auto">
-<table class="w-full border">
-<tr class="bg-gray-200">
-    <th class="border p-2">Alat</th>
-    <th class="border p-2">Jumlah</th>
-    <th class="border p-2">Tanggal Kembali</th>
-    <th class="border p-2">Status</th>
-    <th class="border p-2">Aksi</th>
-</tr>
+<div class="flex-1 p-8">
 
-<?php while($row=mysqli_fetch_assoc($data)): ?>
-<tr>
-    <td class="border p-2"><?= htmlspecialchars($row['nama_alat']) ?></td>
-    <td class="border p-2 text-center"><?= $row['jumlah'] ?></td>
-    <td class="border p-2"><?= $row['tanggal_kembali'] ?></td>
-    <td class="border p-2 text-center">
-        <?php if ($row['status'] == 'disetujui'): ?>
-            <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded text-sm">
-                Dipinjam
-            </span>
-        <?php else: ?>
-            <span class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded text-sm">
-                Menunggu Petugas
-            </span>
-        <?php endif; ?>
-    </td>
-    <td class="border p-2 text-center">
-        <?php if ($row['status'] == 'disetujui'): ?>
-            <a href="?kembalikan=<?= $row['id'] ?>"
-               onclick="return confirm('Ajukan pengembalian alat ini?')"
-               class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">
-                Kembalikan
-            </a>
-        <?php else: ?>
-            <span class="text-gray-500 text-sm">Diproses</span>
-        <?php endif; ?>
-    </td>
-</tr>
-<?php endwhile; ?>
-</table>
+    <!-- HEADER -->
+    <h1 class="text-2xl font-bold mb-6 text-gray-800">
+        Pengembalian Alat
+    </h1>
+
+    <!-- CARD -->
+    <div class="bg-white rounded-xl shadow overflow-hidden">
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+
+                <thead class="bg-gray-100 text-gray-700 uppercase text-xs">
+                    <tr>
+                        <th class="px-4 py-3">Alat</th>
+                        <th class="px-4 py-3 text-center">Jumlah</th>
+                        <th class="px-4 py-3">Tanggal Kembali</th>
+                        <th class="px-4 py-3 text-center">Status</th>
+                        <th class="px-4 py-3 text-center">Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody class="divide-y">
+
+                <?php while($row=mysqli_fetch_assoc($data)): ?>
+                    <tr class="hover:bg-gray-50 transition">
+
+                        <td class="px-4 py-3 font-medium text-gray-800">
+                            <?= htmlspecialchars($row['nama_alat']) ?>
+                        </td>
+
+                        <td class="px-4 py-3 text-center">
+                            <?= $row['jumlah'] ?>
+                        </td>
+
+                        <td class="px-4 py-3">
+                            <?= $row['tanggal_kembali'] ?>
+                        </td>
+
+                        <td class="px-4 py-3 text-center">
+                            <?php if ($row['status'] == 'disetujui'): ?>
+                                <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-medium">
+                                    Dipinjam
+                                </span>
+                            <?php else: ?>
+                                <span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-xs font-medium">
+                                    Menunggu
+                                </span>
+                            <?php endif; ?>
+                        </td>
+
+                        <td class="px-4 py-3 text-center">
+                            <?php if ($row['status'] == 'disetujui'): ?>
+                                <a href="?kembalikan=<?= $row['id'] ?>"
+                                   onclick="return confirm('Ajukan pengembalian alat ini?')"
+                                   class="inline-block bg-red-500 text-white px-4 py-1.5 rounded-lg text-xs hover:bg-red-600 transition">
+                                    Kembalikan
+                                </a>
+                            <?php else: ?>
+                                <span class="text-gray-400 text-xs">
+                                    Diproses
+                                </span>
+                            <?php endif; ?>
+                        </td>
+
+                    </tr>
+                <?php endwhile; ?>
+
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+    <!-- BACK BUTTON
+    <a href="dashboard.php"
+       class="inline-flex items-center mt-6 text-blue-600 hover:underline">
+        ← Kembali ke Dashboard
+    </a> -->
+
 </div>
 
-<a href="dashboard.php" class="inline-block mt-6 text-blue-600">
-    ← Kembali ke Dashboard
-</a>
 
 </body>
 </html>
